@@ -20,7 +20,7 @@ fleyai> fleyai hello
 **Easiest (no warning window).** Open PowerShell and paste one line:
 
 ```powershell
-irm https://raw.githubusercontent.com/YOUR_NAME/fleyai-cli/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/AnonimusShamshiAlex/fleyai-terminal/main/install.ps1 | iex
 ```
 
 It downloads and installs fleyai, then opens the setup screen for your API key. When it finishes, open a **new** `cmd` or PowerShell window and type:
@@ -30,7 +30,7 @@ fleyai
 ```
 
 **Or install by hand:**
-1. Download **`fleyai-cli.zip`** from the **Releases** page. Before unpacking, right-click the zip → **Properties** → tick **Unblock** → **OK**.
+1. Download **`fleyai-terminal.zip`** from the **Releases** page. Before unpacking, right-click the zip → **Properties** → tick **Unblock** → **OK**.
 2. Unpack it and double-click **`install.bat`**.
 3. Follow the setup screen (it asks for your API key and shows where to get it).
 4. Open a **new** `cmd` or PowerShell window and type `fleyai`.
@@ -62,7 +62,7 @@ sudo pacman -S curl gcc              # Arch
 Then install fleyai with one command:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_NAME/fleyai-cli/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/AnonimusShamshiAlex/fleyai-terminal/main/install.sh | bash
 ```
 
 Or, if you downloaded the repository:
@@ -134,7 +134,7 @@ Your API key is stored only in the settings folder on your own computer.
 **Проще всего (без окна с предупреждением).** Откройте PowerShell и вставьте одну строку:
 
 ```powershell
-irm https://raw.githubusercontent.com/YOUR_NAME/fleyai-cli/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/AnonimusShamshiAlex/fleyai-terminal/main/install.ps1 | iex
 ```
 
 Программа скачается, установится и откроет экран настройки ключа. Затем откройте **новое** окно `cmd` или PowerShell и введите:
@@ -144,7 +144,7 @@ fleyai
 ```
 
 **Или вручную:**
-1. Скачайте **`fleyai-cli.zip`** со страницы **Releases**. До распаковки щёлкните по архиву правой кнопкой → **Свойства** → поставьте галочку **Разблокировать** → **OK**.
+1. Скачайте **`fleyai-terminal.zip`** со страницы **Releases**. До распаковки щёлкните по архиву правой кнопкой → **Свойства** → поставьте галочку **Разблокировать** → **OK**.
 2. Распакуйте и дважды щёлкните по **`install.bat`**.
 3. На экране настройки вставьте API-ключ (там написано, где его взять).
 4. Откройте **новое** окно `cmd` или PowerShell и введите `fleyai`.
@@ -173,7 +173,7 @@ sudo pacman -S curl gcc              # Arch
 Установка одной командой:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_NAME/fleyai-cli/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/AnonimusShamshiAlex/fleyai-terminal/main/install.sh | bash
 ```
 
 Или, если вы скачали репозиторий: `bash install.sh`. Затем откройте **новый** терминал и введите `fleyai`.
@@ -203,4 +203,4 @@ bash build.sh        # Linux (and Windows exe via mingw, if installed)
 build.bat            # Windows with g++
 ```
 
-Before publishing, replace `YOUR_NAME` in `install.sh` and `install.ps1` with your GitHub name, and upload `fleyai.exe` to a GitHub Release.
+The installers download from `github.com/AnonimusShamshiAlex/fleyai-terminal`: keep `install.sh`, `install.ps1` and `src/` in the repository root, and attach `fleyai.exe` to a GitHub Release.
