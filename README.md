@@ -103,6 +103,8 @@ Inside the chat: `/new` new conversation, `/safe` ask before running commands, `
 ## It can control your computer
 fleyai runs commands for you, by itself, **without asking**: creating files, installing programs, opening sites and apps, organizing folders. It works with your own user's rights. Things that wipe a disk or a root folder are always blocked.
 
+fleyai speaks English by default. For Russian messages set `FLEY_LANG=ru`.
+
 If you want to approve every command first, type `/safe` in the chat (or set the environment variable `FLEY_AUTO=0`). Use fleyai only on a computer you are happy to let the AI work on.
 
 ## Problems?
@@ -110,6 +112,8 @@ If you want to approve every command first, type `/safe` in the chat (or set the
 |---|---|
 | The key was rejected | Run `fleyai api` and paste the key again. |
 | Model unavailable | fleyai switches to a working model by itself. You can also run `fleyai models` and pick one with `fleyai model <name>`. |
+| Rate limit reached | The free Groq plan allows a limited number of tokens per minute. fleyai waits and retries by itself. If it keeps happening, wait a minute. |
+| "Requires administrator rights" | Close the terminal, open `cmd` or PowerShell with **Run as administrator**, and ask again. |
 | No response / curl not found | Check your internet. On Linux, install `curl`. |
 | `fleyai` is not recognized | Open a **new** terminal window after installing. |
 
