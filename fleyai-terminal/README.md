@@ -114,6 +114,7 @@ If you want to approve every command first, type `/safe` in the chat (or set the
 | Model unavailable | fleyai switches to a working model by itself. You can also run `fleyai models` and pick one with `fleyai model <name>`. |
 | Rate limit reached | The free Groq plan allows a limited number of tokens per minute. fleyai waits and retries by itself. If it keeps happening, wait a minute. |
 | "Requires administrator rights" | Close the terminal, open `cmd` or PowerShell with **Run as administrator**, and ask again. |
+| The PowerShell install line fails to download | Run it again (it tries several sources). If it still fails, download `fleyai.exe` from the repository page and double-click `install.bat`, or check that your antivirus/VPN is not blocking GitHub. |
 | No response / curl not found | Check your internet. On Linux, install `curl`. |
 | `fleyai` is not recognized | Open a **new** terminal window after installing. |
 

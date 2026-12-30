@@ -1,15 +1,43 @@
-# Ultron AI / fley - installer for Windows (PowerShell).
+# fleyai - installer for Windows (PowerShell).
 # One command:  irm https://raw.githubusercontent.com/AnonimusShamshiAlex/fleyai-terminal/main/install.ps1 | iex
 $ErrorActionPreference = 'Stop'
-$url = if ($env:FLEY_EXE_URL) { $env:FLEY_EXE_URL } else { 'https://github.com/AnonimusShamshiAlex/fleyai-terminal/releases/latest/download/fleyai.exe' }
+$ProgressPreference = 'SilentlyContinue'
+try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch {}
+
+$repo = 'AnonimusShamshiAlex/fleyai-terminal'
+$urls = @()
+if ($env:FLEY_EXE_URL) { $urls += $env:FLEY_EXE_URL }
+$urls += "https://raw.githubusercontent.com/$repo/main/fleyai.exe"
+$urls += "https://github.com/$repo/releases/latest/download/fleyai.exe"
+
 $dir = Join-Path $env:LOCALAPPDATA 'fleyai\bin'
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
+$exe = Join-Path $dir 'fleyai.exe'
 $local = if ($PSScriptRoot) { Join-Path $PSScriptRoot 'fleyai.exe' } else { '' }
-if ($local -and (Test-Path $local)) { Copy-Item $local "$dir\fleyai.exe" -Force }
-else { Invoke-WebRequest $url -OutFile "$dir\fleyai.exe" }
-Unblock-File "$dir\fleyai.exe" -ErrorAction SilentlyContinue   # снимает метку "скачано из интернета", окно SmartScreen не появится
+
+function Get-File($u, $out) {
+    try { Invoke-WebRequest -Uri $u -OutFile $out -UseBasicParsing; return } catch {}
+    try { & curl.exe -fsSL --retry 2 -o $out $u; if ($LASTEXITCODE -eq 0) { return } } catch {}
+    Start-BitsTransfer -Source $u -Destination $out
+}
+
+if ($local -and (Test-Path $local)) {
+    Copy-Item $local $exe -Force
+} else {
+    Write-Host 'Downloading fleyai...'
+    $ok = $false
+    foreach ($u in $urls) {
+        try { Get-File $u $exe; if ((Get-Item $exe).Length -gt 100000) { $ok = $true; break } } catch {}
+    }
+    if (-not $ok) {
+        Write-Host "Could not download fleyai.exe. Download it by hand from https://github.com/$repo and run install.bat" -ForegroundColor Red
+        return
+    }
+}
+
+Unblock-File $exe -ErrorAction SilentlyContinue   # removes the "downloaded from the internet" mark, so SmartScreen stays quiet
 $p = [Environment]::GetEnvironmentVariable('Path', 'User')
 if (($p -split ';') -notcontains $dir) { [Environment]::SetEnvironmentVariable('Path', "$p;$dir", 'User') }
 Remove-Item "$env:LOCALAPPDATA\fley\bin\fley.exe" -ErrorAction SilentlyContinue
-& "$dir\fleyai.exe" setup
-Write-Host "Done! Open a NEW window and type:  fleyai"
+& $exe setup
+Write-Host 'Done! Open a NEW window and type:  fleyai'
