@@ -2,6 +2,24 @@
 # fleyai: Ultron AI for your command line
 
 Talk to an AI from `cmd`, PowerShell or any Linux terminal. Type `fleyai`, say what you need, and it does it: it answers, and it can run commands on your computer by itself.
+What it can do:
+- Chat with an AI without leaving the command line
+- Answer one quick question: fleyai hello
+- Run commands on your computer by itself: create files, open sites and apps, organize folders, check the system
+- Ask before every command if you prefer (type /safe)
+- Work with your own free API key (Groq, OpenRouter or OpenAI)
+- Pick a working model automatically if one disappears
+- Guide you through getting an API key on the first run
+
+Что он умеет:
+• Общаться с ИИ, не выходя из командной строки
+• Ответить на один быстрый вопрос: fleyai hello
+• Самостоятельно выполнять команды на компьютере: создавать файлы, открывать сайты и программы, наводить порядок в папках, проверять систему
+• Спрашивать разрешение перед каждой командой, если вы предпочитаете контроль (введите /safe)
+• Работать с вашим собственным бесплатным API-ключом (Groq, OpenRouter или OpenAI)
+• Автоматически подбирать рабочую модель, если текущая пропадет или перестанет работать
+• Пошагово помочь получить и настроить API-ключ при первом запуске
+
 
 **[Русская версия ниже](#русская-версия)**
 
