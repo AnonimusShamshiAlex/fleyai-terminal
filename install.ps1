@@ -1,7 +1,7 @@
 # Ultron AI / fley - installer for Windows (PowerShell).
-# One command:  irm https://raw.githubusercontent.com/YOUR_NAME/fleyai-cli/main/install.ps1 | iex
+# One command:  irm https://raw.githubusercontent.com/AnonimusShamshiAlex/fleyai-terminal/main/install.ps1 | iex
 $ErrorActionPreference = 'Stop'
-$url = if ($env:FLEY_EXE_URL) { $env:FLEY_EXE_URL } else { 'https://github.com/YOUR_NAME/fleyai-cli/releases/latest/download/fleyai.exe' }
+$url = if ($env:FLEY_EXE_URL) { $env:FLEY_EXE_URL } else { 'https://github.com/AnonimusShamshiAlex/fleyai-terminal/releases/latest/download/fleyai.exe' }
 $dir = Join-Path $env:LOCALAPPDATA 'fleyai\bin'
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 $local = if ($PSScriptRoot) { Join-Path $PSScriptRoot 'fleyai.exe' } else { '' }

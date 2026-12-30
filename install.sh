@@ -2,7 +2,7 @@
 # Ultron AI / fley - installer for Linux and macOS.  Usage: bash install.sh
 set -e
 BIN="${FLEY_BIN_DIR:-$HOME/.local/bin}"
-SRC_URL="${FLEY_SRC_URL:-https://raw.githubusercontent.com/YOUR_NAME/fleyai-cli/main/src/fleyai.cpp}"
+SRC_URL="${FLEY_SRC_URL:-https://raw.githubusercontent.com/AnonimusShamshiAlex/fleyai-terminal/main/src/fleyai.cpp}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd || echo .)"
 
 command -v curl >/dev/null || { echo "curl is required: sudo apt install curl  (or dnf/pacman)"; exit 1; }
