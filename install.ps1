@@ -13,6 +13,9 @@ $urls += "https://github.com/$repo/releases/latest/download/fleyai.exe"
 $dir = Join-Path $env:LOCALAPPDATA 'fleyai\bin'
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 $exe = Join-Path $dir 'fleyai.exe'
+Get-Process fleyai -ErrorAction SilentlyContinue | Stop-Process -Force   # a running fleyai.exe cannot be overwritten
+Start-Sleep -Milliseconds 400
+$tmp = "$exe.new"
 $local = if ($PSScriptRoot) { Join-Path $PSScriptRoot 'fleyai.exe' } else { '' }
 
 function Get-File($u, $out) {
@@ -27,7 +30,7 @@ if ($local -and (Test-Path $local)) {
     Write-Host 'Downloading fleyai...'
     $ok = $false
     foreach ($u in $urls) {
-        try { Get-File $u $exe; if ((Get-Item $exe).Length -gt 100000) { $ok = $true; break } } catch {}
+        try { Get-File $u $tmp; if ((Get-Item $tmp).Length -gt 100000) { Move-Item $tmp $exe -Force; $ok = $true; break } } catch {}
     }
     if (-not $ok) {
         Write-Host "Could not download fleyai.exe. Download it by hand from https://github.com/$repo and run install.bat" -ForegroundColor Red
