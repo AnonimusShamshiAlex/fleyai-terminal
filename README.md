@@ -1,3 +1,4 @@
+![Image description](image_7b0805de.jpg)
 # fleyai: Ultron AI for your command line
 
 Talk to an AI from `cmd`, PowerShell or any Linux terminal. Type `fleyai`, say what you need, and it does it: it answers, and it can run commands on your computer by itself.
